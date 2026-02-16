@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Maneiras de Reduzir a Insônia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #f5f5f5;
+      --bg-secondary: #ffffff;
+      --text-primary: #1a1a1a;
+      --accent-primary: #a78bfa;
+      --accent-secondary: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glow-box {
+      box-shadow: 0 0 60px rgba(167, 139, 250, 0.15), 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 40px rgba(167, 139, 250, 0.4);
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 50px rgba(167, 139, 250, 0.5);
+    }
+    .benefit-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f9f9f9 100%);
+      border: 1px solid rgba(167, 139, 250, 0.1);
+      transition: all 0.3s ease;
+    }
+    .benefit-card:hover {
+      border-color: rgba(167, 139, 250, 0.3);
+      transform: translateY(-4px);
+    }
+    .price-box {
+      background: linear-gradient(145deg, #ffffff 0%, #f9f9f9 100%);
+      border: 2px solid rgba(167, 139, 250, 0.3);
+    }
+    .discount-badge {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-animation { animation: float 4s ease-in-out infinite; }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(167, 139, 250, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(167, 139, 250, 0.5); }
+    }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .strikethrough { text-decoration: line-through; opacity: 0.6; }
+    .testimonial-card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      object-fit: cover;
+      border: 3px solid var(--accent-primary);
+    }
+    .rating-stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+    .rating-text {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+    }
+    .faq-item {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      margin-bottom: 12px;
+    }
+    .faq-item:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+    .faq-header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.3s ease;
+    }
+    .faq-header:hover {
+      background: #f9f9f9;
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text-primary);
+      flex: 1;
+      margin-right: 16px;
+      text-align: left;
+    }
+    .faq-toggle {
+      font-size: 24px;
+      color: var(--accent-primary);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      background: #fafafa;
+    }
+    .faq-answer.open {
+      max-height: 500px;
+      padding: 0 20px 20px 20px;
+    }
+    .faq-answer-text {
+      color: #666;
+      line-height: 1.6;
+      font-size: 15px;
+      text-align: left;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div class="wrapper min-h-full w-full"><!-- Hero Section -->
+   <section class="relative overflow-hidden px-4 py-16 md:py-24">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-purple-500/5 rounded-full blur-3xl"></div>
+     <div class="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-4xl mx-auto text-center">
+     <div class="float-animation mb-8 inline-block">
+      <svg class="w-20 h-20 mx-auto text-purple-400" fill="currentColor" viewbox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+      </svg>
+     </div>
+     <h1 id="headline" class="font-display text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" style="color: var(--text-primary);">Durma mais rápido ainda hoje: descubra <span class="gradient-text">10 maneiras simples</span> de desligar a mente e acordar renovada, sem remédios.</h1>
+     <p id="subtitle" class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">10 maneiras práticas de dormir melhor ainda hoje — sem técnicas complicadas.</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mb-10 text-left">
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Funciona mesmo se você já tentou de tudo</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Aplicação rápida direto na cama</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Acesso imediato em qualquer dispositivo</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Garantia de 7 dias sem risco</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Baseado em princípios confiáveis</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Linguagem clara, passo a passo</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Método natural, sem remédios</span>
+      </div>
+      <div class="flex items-center gap-3">
+       <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+       </svg><span class="text-gray-700">Resultados já na primeira noite</span>
+      </div>
+     </div><a href="https://pay.hotmart.com/L104446702S?checkoutMode=10&amp;bid=" target="_blank" rel="noopener noreferrer" class="cta-button inline-block px-10 py-5 rounded-full text-white font-bold text-lg md:text-xl"> <span id="cta-hero">Quero dormir melhor agora</span> <span class="ml-2">→</span> </a>
+    </div>
+   </section><!-- Benefits Section -->
+   <section class="px-4 py-16 md:py-24" style="background: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-4" style="color: var(--text-primary);">O que você vai <span class="gradient-text">conquistar</span></h2>
+     <p class="text-gray-600 text-center mb-12 max-w-xl mx-auto">Cada técnica foi pensada para transformar suas noites de sono</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="benefit-card rounded-2xl p-6 text-center">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-purple-500/20 flex items-center justify-center">
+        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-xl mb-2" style="color: var(--text-primary);">Acalme a mente</h3>
+       <p class="text-gray-600">Desligue os pensamentos acelerados e encontre paz interior</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 text-center">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-500/20 flex items-center justify-center">
+        <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-xl mb-2" style="color: var(--text-primary);">Reduza a ansiedade</h3>
+       <p class="text-gray-600">Técnicas simples para aliviar a ansiedade noturna</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 text-center">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-violet-500/20 flex items-center justify-center">
+        <svg class="w-8 h-8 text-violet-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-xl mb-2" style="color: var(--text-primary);">Relaxe o corpo</h3>
+       <p class="text-gray-600">Relaxamento profundo em poucos minutos</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 text-center">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-500/20 flex items-center justify-center">
+        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-xl mb-2" style="color: var(--text-primary);">Acorde com energia</h3>
+       <p class="text-gray-600">Manhãs revigorantes e produtivas</p>
+      </div>
+      <div class="benefit-card rounded-2xl p-6 text-center md:col-span-2 lg:col-span-1">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/20 flex items-center justify-center">
+        <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0112 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-xl mb-2" style="color: var(--text-primary);">Noites tranquilas</h3>
+       <p class="text-gray-600">Volte a ter o sono reparador que você merece</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Social Proof Section -->
+   <section class="px-4 py-16 md:py-24" style="background: var(--bg-primary);">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">Mais de <span class="gradient-text">1.000 pessoas</span> já transformaram suas noites</h2>
+      <p class="text-gray-600 text-lg">Veja o que nossos clientes estão dizendo</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="testimonials-container">
+     </div>
+     <div class="text-center mt-12">
+      <div class="inline-block">
+       <div class="text-5xl font-bold gradient-text mb-2" id="average-rating">
+        4.7
+       </div>
+       <div class="flex justify-center gap-1 mb-2" id="average-stars" style="font-size: 28px;"><span>⭐</span> <span>⭐</span> <span>⭐</span> <span>⭐</span> <span style="opacity: 0.3;">☆</span>
+       </div>
+       <p class="text-gray-600 font-semibold">Baseado em mais de 1.000 avaliações de clientes</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Authority Section -->
+   <section class="px-4 py-12" style="background: var(--bg-secondary);">
+    <div class="max-w-3xl mx-auto text-center">
+     <div class="inline-flex items-center gap-3 bg-gray-100 px-6 py-3 rounded-full border border-gray-300">
+      <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0110 1.944 11.954 11.954 0 0117.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+      </svg><span class="text-gray-700 font-medium">Baseado em princípios amplamente divulgados por instituições reconhecidas na área da saúde do sono</span>
+     </div>
+    </div>
+   </section><!-- Comparison Section -->
+   <section class="px-4 py-16 md:py-24" style="background: var(--bg-secondary);">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">Por que nosso <span class="gradient-text">método é diferente?</span></h2>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto">Veja como ele se compara às alternativas que a maioria das pessoas tenta.</p>
+     </div><!-- Comparison Table -->
+     <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); margin-bottom: 32px;"><!-- Header -->
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%); padding: 24px; font-weight: 700; font-size: 16px; color: var(--text-primary); border-bottom: 2px solid #e0e0e0;">
+       <div>
+        Características
+       </div>
+       <div style="background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%); padding: 24px; border-radius: 12px; transform: scale(1.05); box-shadow: 0 4px 16px rgba(167, 139, 250, 0.15); text-align: center; margin-top: -24px; margin-bottom: -24px;">
+        <div style="font-size: 12px; font-weight: 600; color: var(--accent-primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">
+         ✨ Recomendado
+        </div>Nosso Ebook
+       </div>
+       <div style="text-align: center;">
+        Métodos Aleatórios
+       </div>
+       <div style="text-align: center;">
+        Medicamentos
+       </div>
+      </div><!-- Rows -->
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Fácil de aplicar
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Pode fazer direto na cama
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Não precisa mudar a rotina
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Natural e sem efeitos colaterais
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Passo a passo organizado
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Acesso imediato
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Baixo custo
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Pensado para ansiedade
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr; gap: 0; padding: 20px 24px; align-items: center;">
+       <div style="font-weight: 500; color: var(--text-primary);">
+        Sem receitas médicas
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+         ✓
+        </div>
+       </div>
+       <div style="display: flex; justify-content: center;">
+        <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: bold;">
+         ✗
+        </div>
+       </div>
+      </div>
+     </div><!-- CTA Text and Button -->
+     <div class="text-center">
+      <p class="text-gray-700 text-lg mb-8 max-w-2xl mx-auto">Enquanto muitos continuam tentando soluções complicadas, você pode começar hoje com um método simples.</p><a href="https://pay.hotmart.com/L104446702S?checkoutMode=10&amp;bid=" target="_blank" rel="noopener noreferrer" class="cta-button inline-block px-12 py-5 rounded-full text-white font-bold text-lg md:text-xl"> <span id="cta-comparison">Quero começar agora</span> <span class="ml-2">→</span> </a>
+     </div>
+    </div>
+   </section><!-- Pricing Section -->
+   <section class="px-4 py-16 md:py-24" style="background: var(--bg-primary);">
+    <div class="max-w-xl mx-auto">
+     <div class="price-box glow-box rounded-3xl p-8 md:p-10 relative overflow-hidden">
+      <div class="absolute top-4 right-4 discount-badge px-4 py-2 rounded-full text-white font-bold text-sm">
+       -62% OFF
+      </div>
+      <div class="text-center mb-8">
+       <h2 class="font-display text-2xl md:text-3xl font-bold mb-2" style="color: var(--text-primary);">Oferta Especial por Tempo Limitado</h2>
+       <p class="text-gray-600">Invista no seu sono hoje</p>
+      </div>
+      <div class="text-center mb-6">
+       <p class="text-gray-600 mb-2"><span class="strikethrough text-xl" id="original-price">De: R$127,00</span></p>
+       <p class="text-4xl md:text-5xl font-bold gradient-text mb-2" id="sale-price">R$47,90</p>
+       <p class="text-gray-600">Por apenas</p>
+      </div>
+      <div class="bg-green-100 border border-green-300 rounded-xl p-4 text-center mb-6">
+       <p class="text-green-700 font-semibold">💰 Você economiza R$79,10 hoje!</p>
+       <p class="text-gray-600 text-sm mt-1">Menos que uma pizza para voltar a dormir bem</p>
+      </div><a href="https://pay.hotmart.com/L104446702S?checkoutMode=10&amp;bid=" target="_blank" rel="noopener noreferrer" class="cta-button pulse-glow block w-full py-5 rounded-full text-white font-bold text-lg md:text-xl text-center"> <span id="cta-price">Quero aproveitar o desconto</span> <span class="ml-2">→</span> </a>
+      <div class="flex justify-center items-center gap-6 mt-6 text-gray-600 text-sm">
+       <div class="flex items-center gap-2">
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+        </svg><span>Compra segura</span>
+       </div>
+       <div class="flex items-center gap-2">
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z" /> <path d="M10 5a1 1 0 011 1v3.586l2.707 2.707a1 1 0 01-1.414 1.414l-3-3A1 1 0 019 10V6a1 1 0 011-1z" />
+        </svg><span>Acesso imediato</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Guarantee Section -->
+   <section class="px-4 py-16 md:py-20" style="background: var(--bg-secondary);">
+    <div class="max-w-3xl mx-auto text-center">
+     <div class="inline-block mb-6">
+      <div class="w-24 h-24 mx-auto bg-green-100 rounded-full flex items-center justify-center">
+       <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+       </svg>
+      </div>
+     </div>
+     <h2 class="font-display text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">Garantia de <span class="gradient-text">7 dias</span></h2>
+     <p class="text-gray-700 text-lg mb-6 max-w-xl mx-auto">Teste por 7 dias. Se não sentir melhora no seu sono, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+     <p class="text-green-600 font-semibold">✓ Risco zero para você experimentar</p>
+    </div>
+   </section><!-- FAQ Section -->
+   <section class="px-4 py-16 md:py-24" style="background: var(--bg-primary);">
+    <div class="max-w-3xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4" style="color: var(--text-primary);">Ainda com dúvidas? <span class="gradient-text">Nós respondemos para você.</span></h2>
+      <p class="text-gray-600 text-lg">Confira as perguntas mais frequentes dos nossos clientes</p>
+     </div>
+     <div class="space-y-4" id="faq-container">
+     </div>
+     <div class="text-center mt-12"><a href="https://pay.hotmart.com/L104446702S?checkoutMode=10&amp;bid=" target="_blank" rel="noopener noreferrer" class="cta-button inline-block px-12 py-5 rounded-full text-white font-bold text-lg md:text-xl"> <span id="cta-faq">Quero dormir melhor agora</span> <span class="ml-2">→</span> </a>
+     </div>
+    </div>
+   </section><!-- Final CTA Section -->
+   <section class="px-4 py-16 md:py-24" style="background: var(--bg-secondary);">
+    <div class="max-w-3xl mx-auto text-center">
+     <h2 class="font-display text-3xl md:text-4xl font-bold mb-6" style="color: var(--text-primary);">Pronta para finalmente ter uma <span class="gradient-text">boa noite de sono</span>?</h2>
+     <p class="text-gray-700 text-lg mb-8">Não deixe mais uma noite mal dormida passar. Comece hoje mesmo.</p><a href="https://pay.hotmart.com/L104446702S?checkoutMode=10&amp;bid=" target="_blank" rel="noopener noreferrer" class="cta-button inline-block px-12 py-5 rounded-full text-white font-bold text-lg md:text-xl"> <span id="cta-final">Quero dormir melhor agora</span> <span class="ml-2">→</span> </a>
+     <p class="text-gray-600 text-sm mt-6">🔒 Pagamento 100% seguro • Acesso imediato • Garantia de 7 dias</p>
+    </div>
+   </section><!-- Footer -->
+   <footer class="px-4 py-8 border-t" style="background: var(--bg-secondary); border-color: #e0e0e0;">
+    <p class="text-gray-500 text-sm text-center">© 2025 • Todos os direitos reservados</p>
+   </footer>
+  </div>
+  <script>
+    const faqs = [
+      {
+        question: "Funciona mesmo se eu já tentei de tudo?",
+        answer: "Sim. O guia foi criado especialmente para quem já testou vários métodos sem sucesso. As técnicas são simples, diretas e podem ser aplicadas hoje mesmo."
+      },
+      {
+        question: "Quanto tempo preciso para aplicar?",
+        answer: "Poucos minutos. Você pode aplicar as orientações diretamente na cama, sem mudar sua rotina."
+      },
+      {
+        question: "É seguro e natural?",
+        answer: "Sim. Nenhuma técnica envolve medicamentos. O foco é relaxamento mental e físico de forma natural."
+      },
+      {
+        question: "E se eu não ver resultados?",
+        answer: "Você tem 7 dias de garantia. Se não notar melhora, devolvemos 100% do seu dinheiro."
+      },
+      {
+        question: "Como vou acessar o ebook?",
+        answer: "O acesso é imediato após a compra. Você recebe o PDF e pode ler no celular, tablet ou computador."
+      },
+      {
+        question: "Por que pagar se existe conteúdo gratuito?",
+        answer: "Aqui você recebe tudo organizado, filtrado e em sequência prática. Sem perder horas pesquisando."
+      },
+      {
+        question: "Funciona para quem tem ansiedade ou mente acelerada?",
+        answer: "Sim. A linguagem é simples e o passo a passo foi pensado exatamente para momentos de agitação."
+      },
+      {
+        question: "Posso confiar neste conteúdo?",
+        answer: "O material é baseado em princípios amplamente divulgados por especialistas em saúde do sono."
+      },
+      {
+        question: "É caro?",
+        answer: "Não. O valor é menor que uma refeição comum e pode devolver noites inteiras de descanso."
+      },
+      {
+        question: "Quando começo a perceber melhora?",
+        answer: "Muitas pessoas relatam diferença já na primeira noite."
+      }
+    ];
+
+    function generateFAQ() {
+      const container = document.getElementById('faq-container');
+      faqs.forEach((faq, index) => {
+        const faqItem = document.createElement('div');
+        faqItem.className = 'faq-item';
+        faqItem.innerHTML = `
+          <div class="faq-header" onclick="toggleFAQ(this)">
+            <div class="faq-question">${faq.question}</div>
+            <div class="faq-toggle" id="toggle-${index}">+</div>
+          </div>
+          <div class="faq-answer" id="answer-${index}">
+            <div class="faq-answer-text">${faq.answer}</div>
+          </div>
+        `;
+        container.appendChild(faqItem);
+      });
+    }
+
+    function toggleFAQ(header) {
+      const faqItem = header.parentElement;
+      const answer = faqItem.querySelector('.faq-answer');
+      const toggle = faqItem.querySelector('.faq-toggle');
+      
+      document.querySelectorAll('.faq-answer.open').forEach(openAnswer => {
+        if (openAnswer !== answer) {
+          openAnswer.classList.remove('open');
+          openAnswer.parentElement.querySelector('.faq-toggle').textContent = '+';
+        }
+      });
+      
+      answer.classList.toggle('open');
+      toggle.textContent = answer.classList.contains('open') ? '−' : '+';
+    }
+
+    const customers = [
+      {
+        name: 'Mariana Silva',
+        testimonial: '"Dormi muito melhor na primeira noite! Recomendo demais!"',
+        photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop'
+      },
+      {
+        name: 'Carlos Santos',
+        testimonial: '"Finalmente consegui acordar sem sonolência. Melhor investimento!"',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop'
+      },
+      {
+        name: 'Ayla Oliveira',
+        testimonial: '"As técnicas são simples e funcionam! Ansioso pela segunda semana!"',
+        photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop'
+      },
+      {
+        name: 'Rute Costa',
+        testimonial: '"Sem remédios e resultados incríveis! Vale cada centavo."',
+        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop'
+      },
+      {
+        name: 'Paulo Alves',
+        testimonial: '"A garantia de 7 dias me deu confiança. Adorei o conteúdo!"',
+        photo: 'https://images.unsplash.com/photo-1500595046891-a16b58dda025?w=400&h=400&fit=crop'
+      },
+      {
+        name: 'Laura Martins',
+        testimonial: '"Passo a passo perfeito, até um iniciante consegue! Muito bom!"',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop'
+      }
+    ];
+
+    function generateRandomRating() {
+      const min = 4.5;
+      const max = 5;
+      return (Math.random() * (max - min) + min).toFixed(1);
+    }
+
+    function getStarRating(rating) {
+      const fullStars = Math.floor(rating);
+      const hasHalf = rating % 1 >= 0.5;
+      return { fullStars, hasHalf };
+    }
+
+    function renderStars(rating) {
+      const { fullStars } = getStarRating(rating);
+      let starsHTML = '';
+      
+      for (let i = 0; i < 5; i++) {
+        if (i < fullStars) {
+          starsHTML += '<span>⭐</span>';
+        } else {
+          starsHTML += '<span style="opacity: 0.3;">☆</span>';
+        }
+      }
+      
+      return starsHTML;
+    }
+
+    function generateTestimonials() {
+      const container = document.getElementById('testimonials-container');
+      const ratings = [];
+      
+      customers.forEach((customer) => {
+        const rating = generateRandomRating();
+        ratings.push(parseFloat(rating));
+        
+        const card = document.createElement('div');
+        card.className = 'testimonial-card';
+        card.innerHTML = `
+          <img src="${customer.photo}" alt="${customer.name}" class="profile-avatar" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Ccircle cx=%2240%22 cy=%2240%22 r=%2240%22 fill=%22%23a78bfa%22/%3E%3C/svg%3E'; this.style.borderRadius='50%';">
+          <div class="rating-stars">
+            ${renderStars(rating)}
+          </div>
+          <p class="text-gray-700 font-semibold">${customer.name}</p>
+          <p class="text-gray-600 text-sm mb-4">${customer.testimonial}</p>
+          <p class="rating-text">Avaliação: ${rating}/5 ⭐</p>
+        `;
+        
+        container.appendChild(card);
+      });
+      
+      const average = (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1);
+      const averageRatingEl = document.getElementById('average-rating');
+      const averageStarsEl = document.getElementById('average-stars');
+      
+      if (averageRatingEl) {
+        averageRatingEl.textContent = average;
+      }
+      
+      if (averageStarsEl) {
+        averageStarsEl.innerHTML = renderStars(average);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      generateTestimonials();
+      generateFAQ();
+    });
+
+    const defaultConfig = {
+      headline: 'Durma mais rápido ainda hoje: descubra 10 maneiras simples de desligar a mente e acordar renovada, sem remédios.',
+      subtitle: '10 maneiras práticas de dormir melhor ainda hoje — sem técnicas complicadas.',
+      original_price: 'De: R$127,00',
+      sale_price: 'R$47,90',
+      cta_button: 'Quero dormir melhor agora',
+      bg_color: '#f5f5f5',
+      surface_color: '#ffffff',
+      text_color: '#1a1a1a',
+      accent_color: '#a78bfa',
+      secondary_accent: '#6366f1',
+      font_family: 'DM Sans',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      const headlineEl = document.getElementById('headline');
+      if (headlineEl) {
+        headlineEl.innerHTML = config.headline.replace('10 maneiras simples', '<span class="gradient-text">10 maneiras simples</span>');
+      }
+      
+      const subtitleEl = document.getElementById('subtitle');
+      if (subtitleEl) {
+        subtitleEl.textContent = config.subtitle;
+      }
+      
+      const originalPriceEl = document.getElementById('original-price');
+      if (originalPriceEl) {
+        originalPriceEl.textContent = config.original_price;
+      }
+      
+      const salePriceEl = document.getElementById('sale-price');
+      if (salePriceEl) {
+        salePriceEl.textContent = config.sale_price;
+      }
+      
+      const ctaHero = document.getElementById('cta-hero');
+      const ctaPrice = document.getElementById('cta-price');
+      const ctaFinal = document.getElementById('cta-final');
+      const ctaFaq = document.getElementById('cta-faq');
+      const ctaComparison = document.getElementById('cta-comparison');
+      
+      if (ctaHero) ctaHero.textContent = config.cta_button;
+      if (ctaPrice) ctaPrice.textContent = config.cta_button;
+      if (ctaFinal) ctaFinal.textContent = config.cta_button;
+      if (ctaFaq) ctaFaq.textContent = config.cta_button;
+      if (ctaComparison) ctaComparison.textContent = config.cta_button;
+      
+      document.documentElement.style.setProperty('--bg-primary', config.bg_color);
+      document.documentElement.style.setProperty('--bg-secondary', config.surface_color);
+      document.documentElement.style.setProperty('--text-primary', config.text_color);
+      document.documentElement.style.setProperty('--accent-primary', config.accent_color);
+      document.documentElement.style.setProperty('--accent-secondary', config.secondary_accent);
+      
+      document.body.style.background = config.bg_color;
+      document.body.style.color = config.text_color;
+      
+      const fontStack = `${config.font_family}, sans-serif`;
+      document.body.style.fontFamily = fontStack;
+      
+      document.body.style.fontSize = `${config.font_size}px`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.bg_color || defaultConfig.bg_color,
+            set: (v) => { cfg.bg_color = v; window.elementSdk.setConfig({ bg_color: v }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+          },
+          {
+            get: () => cfg.secondary_accent || defaultConfig.secondary_accent,
+            set: (v) => { cfg.secondary_accent = v; window.elementSdk.setConfig({ secondary_accent: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (v) => { cfg.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['headline', cfg.headline || defaultConfig.headline],
+        ['subtitle', cfg.subtitle || defaultConfig.subtitle],
+        ['original_price', cfg.original_price || defaultConfig.original_price],
+        ['sale_price', cfg.sale_price || defaultConfig.sale_price],
+        ['cta_button', cfg.cta_button || defaultConfig.cta_button]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce7b309b10d93cf',t:'MTc3MTE4ODg1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
